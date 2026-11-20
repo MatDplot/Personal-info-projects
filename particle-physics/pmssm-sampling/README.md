@@ -66,5 +66,5 @@ if fewer than 90 % of the valid points have m_h between 90 and 150 GeV.
 Rewritten from my M1 internship at IP2I Lyon, *Machine learning applied to the
 sampling of high-dimensional supersymmetric parameter spaces*. There, a
 TensorFlow network generated the points itself and was steered by SOFTSUSY's
-verdict. This version uses the simpler and more robust approach of a
+verdict. This version uses the simpler and more reliable approach of a
 classifier that filters random proposals.
