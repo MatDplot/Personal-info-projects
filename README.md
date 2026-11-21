@@ -85,3 +85,22 @@ Two scripts need more than Python:
 `shell/commands.sh` (see `COMMANDS.md`), loaded by the Setup repo's shell config. Without Setup,
 `PROJETS_REPO=$PWD; . shell/commands.sh` from this folder defines it (the default path is
 `~/Code/Perso/Personal-info-projects`).
+
+## Install from scratch, troubleshoot, remove
+
+```
+git clone https://github.com/MatDplot/Personal-info-projects.git
+cd Personal-info-projects
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cd statistical-physics/ising && ../../.venv/bin/python ising.py
+```
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `ModuleNotFoundError: numpy` (or scipy, matplotlib, PIL) | the script runs outside the venv: call it with `.venv/bin/python`, or activate the venv first |
+| a script stops with a message that its result is off the reference | the check did its job: a change in the code or in a package moved the result past the tolerance of its README |
+| `gw150914.py` fails on its first run | no internet to reach GWOSC: run it once online, the data then stays in `data/` |
+| figures look different from the committed ones | `_style/` is missing, so matplotlib's default style is used (see above) |
+
+Update: `git pull`, then `.venv/bin/pip install -r requirements.txt` if that file changed. Remove: delete the folder,
+the venv lives inside it.
