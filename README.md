@@ -104,3 +104,18 @@ cd statistical-physics/ising && ../../.venv/bin/python ising.py
 
 Update: `git pull`, then `.venv/bin/pip install -r requirements.txt` if that file changed. Remove: delete the folder,
 the venv lives inside it.
+
+## Third-party services and fallback
+
+No script calls an LLM or needs an account anywhere. Four outside services are used, and each one can close without
+taking anything with it, as long as the copies below are kept.
+
+| Service | What it gives | If it closes |
+| --- | --- | --- |
+| GitHub | hosting of the repository | nothing to do: the local clone is the full history. The CV (Site-perso, `tools/projects.py`) reads the figures from `~/Code/Perso/Personal-info-projects`, not from GitHub |
+| GWOSC (gwosc.org) | the LIGO strain of GW150914, 2 × 1.3 MB downloaded by `gw150914.py` on its first run | `data/*.txt.gz` is git-ignored, so a fresh clone could no longer redo GW150914. Keep a copy of `particle-physics/gravitational-waves/data/` outside the repo (backup or archive) and put it back in place |
+| PyPI | numpy, scipy, matplotlib and Pillow, through `requirements.txt` | the versions there are minimums, not pinned. Keep the wheels (`.venv/bin/pip download -r requirements.txt -d wheels/`) or install the same packages from the distribution (`apt install python3-numpy python3-scipy python3-matplotlib python3-pil`) |
+| SOFTSUSY (softsusy.hepforge.org) | the spectrum generator `generate.py` calls (4.1.9) | keep the source archive used for the build. The committed sample already lets `pmssm.py` run without it |
+
+`_style/` is private and git-ignored. It only changes how the figures look: every script runs and checks its result
+without it (see "Run").
