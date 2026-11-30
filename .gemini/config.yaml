@@ -1,0 +1,16 @@
+# Gemini Code Assist, 3e relecteur des PR après Claude et Copilot : des commentaires seulement, rien de bloquant.
+# Copié dans chaque dépôt vivant par Setup/repos/claude_action.bash : modifier la copie de Setup, puis relancer.
+# Schéma : https://docs.cloud.google.com/gemini/docs/code-review/customize-repo-review
+have_fun: false
+code_review:
+  disable: false
+  comment_severity_threshold: MEDIUM   # rien de LOW : pas de remarque de pure forme
+  max_review_comments: -1
+  pull_request_opened:
+    help: false
+    summary: false                     # Claude résume déjà la PR
+    code_review: true
+    include_drafts: false
+ignore_patterns:
+  - "**/out/**"
+  - "**/*.pdf"
