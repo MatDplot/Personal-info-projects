@@ -113,7 +113,7 @@ if __name__ == "__main__":
     ax.set_xlabel("$x$")
     ax.set_ylabel(r"$|\psi(x,t)|^2$ $[\mathrm{arb.\ units}]$")
     ax.set_yticks([])
-    ax.set_title(f"$E = 0.2\\,V_0$: $T =$ " + si_qty(f"{100 * t:.2f}", r"\percent", r"\%") + ", $R =$ " + si_qty(f"{100 * refl:.2f}", r"\percent", r"\%"), fontsize=10)
+    ax.set_title("$E = 0.2\\,V_0$: $T =$ " + si_qty(f"{100 * t:.2f}", r"\percent", r"\%") + ", $R =$ " + si_qty(f"{100 * refl:.2f}", r"\percent", r"\%"), fontsize=10)
     ax.legend(fontsize=9)
     fig.savefig("wave_packet.png", dpi=200)
     fig.savefig("wave_packet.pdf")

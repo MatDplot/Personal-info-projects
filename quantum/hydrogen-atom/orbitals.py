@@ -13,9 +13,9 @@ from math import factorial
 from pathlib import Path
 
 import numpy as np
+from hydrogen import DR, levels
+from hydrogen import r as R_GRID
 from scipy.special import genlaguerre
-
-from hydrogen import levels, r as R_GRID, DR
 
 
 def radial(n, l, r):

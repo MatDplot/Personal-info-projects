@@ -3,3 +3,6 @@ __pycache__/
 _style/
 particle-physics/gravitational-waves/data/
 .venv/
+# caches Python et outils de test
+.pytest_cache/
+.ruff_cache/

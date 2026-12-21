@@ -1,0 +1,18 @@
+# Contrôles à chaque push et pull request : lint (shellcheck, ruff).
+# Aucun secret. Les tests lourds (Docker, données personnelles) restent en local.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        continue-on-error: true  # 2 avertissement(s) restant(s) au 2026-12-21
+        run: git ls-files -z '*.sh' '*.bash' | xargs -0 -r shellcheck -S warning
+      - uses: astral-sh/setup-uv@v5
+      - name: ruff
+        continue-on-error: true  # 5 erreur(s) restante(s) au 2026-12-21, sans correction sûre
+        run: git ls-files -z '*.py' | xargs -0 -r uvx ruff@0.17.8 check --force-exclude

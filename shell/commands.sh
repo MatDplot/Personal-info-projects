@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Projets-perso commands (bash and zsh), sourced by Setup's dotfiles/shell_common.sh; listed in COMMANDS.md, shown by Mhelp_site.
 PROJETS_REPO=${PROJETS_REPO:-$HOME/Code/Perso/Personal-info-projects}
 

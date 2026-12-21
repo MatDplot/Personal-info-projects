@@ -16,7 +16,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-
 from generate import PARAMS
 
 rng = np.random.default_rng(1)

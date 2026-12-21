@@ -10,10 +10,9 @@ result M(T) = (1 - sinh(2/T)^-4)^(1/8) below Tc = 2 / ln(1 + sqrt 2) = 2.269.
     python3 ising.py           # check + figures
 Units: J = k_B = 1.
 """
+import functools
 import sys
 from pathlib import Path
-
-import functools
 
 import numpy as np
 
