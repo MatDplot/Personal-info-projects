@@ -80,6 +80,7 @@ def qty(value, si, plain):
 def _fix_minus():
     """U+2212 as \\textminus in text but a plain - inside $...$, where \\textminus prints nothing."""
     import re
+
     from matplotlib.backends import backend_pgf as pgf
     inner = pgf._tex_escape
 
@@ -94,9 +95,9 @@ def _fix_minus():
 
 def _contoured_legends():
     """Every legend gets the thesis halo: \\contour behind its text under pgf, a path-effect halo on Agg (GIF frames)."""
+    import thesis_text
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    import thesis_text
 
     def wrap(make):
         def legend(self, *args, **kwargs):
@@ -118,7 +119,7 @@ def _contoured_legends():
 
 def _thesis_geometry_and_ticks():
     """At save time: thesis text width (16 cm) and the thesis tick formatter, as in Thesis-plot."""
-    import matplotlib.ticker as ticker
+    from matplotlib import ticker
     from matplotlib.figure import Figure
     from thesis_ticks import format_tick
 

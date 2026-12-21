@@ -9,8 +9,9 @@ Replaces the gnuplot scripts of the original project.
 import sys
 from pathlib import Path
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -21,6 +22,7 @@ RES = Path("Resultats")
 # Optional house style (figstyle.py at the repository root)
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 import figstyle
+
 figstyle.apply()
 si_unit, si_qty = figstyle.unit, figstyle.qty
 
