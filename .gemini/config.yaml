@@ -8,9 +8,12 @@ code_review:
   max_review_comments: -1
   pull_request_opened:
     help: false
-    summary: false                     # Claude résume déjà la PR
+    summary: true                      # un résumé en tête de PR, en plus de celui de Claude (Mathis, 21/12)
     code_review: true
     include_drafts: false
 ignore_patterns:
   - "**/out/**"
   - "**/*.pdf"
+  - "LOG.md"                           # suivi des projets (orchestre) : journal, todos, pas de code
+  - "TODO.md"
+  - "log/**"
