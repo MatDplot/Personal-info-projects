@@ -59,7 +59,7 @@ def run_point(softpoint, values):
     """Valid flag and selected pole masses (GeV) for one point."""
     env = dict(os.environ, LD_LIBRARY_PATH=os.path.dirname(os.path.abspath(softpoint)))
     out = subprocess.run([softpoint, "leshouches"], input=slha_input(values), env=env,
-                         capture_output=True, text=True, timeout=60).stdout
+                         capture_output=True, text=True, timeout=60, check=False).stdout
     if "Block MASS" not in out or "problem" in out.lower():
         return False, {k: "" for k in MASSES}
     masses, in_mass = {}, False

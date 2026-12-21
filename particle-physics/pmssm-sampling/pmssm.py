@@ -13,6 +13,7 @@ sigmoid output), trained with binary cross-entropy and Adam.
 """
 import csv
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -38,7 +39,7 @@ def load(path="points.csv"):
 
 class MLP:
     def __init__(self, sizes):
-        self.w = [rng.normal(0, np.sqrt(1 / a), (a, b)) for a, b in zip(sizes, sizes[1:])]
+        self.w = [rng.normal(0, np.sqrt(1 / a), (a, b)) for a, b in pairwise(sizes)]
         self.b = [np.zeros(b) for b in sizes[1:]]
 
     def forward(self, x):

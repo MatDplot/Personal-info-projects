@@ -19,7 +19,7 @@ import numpy as np
 
 K = 1.266932   # dm^2 L / 4E [rad] = K * dm^2 [eV^2] * L [km] / E [GeV]
 
-PDG = dict(s12=0.307, s13=0.0220, s23=0.546, delta=1.36 * np.pi, dm21=7.53e-5, dm32=2.453e-3)
+PDG = {"s12": 0.307, "s13": 0.0220, "s23": 0.546, "delta": 1.36 * np.pi, "dm21": 7.53e-5, "dm32": 2.453e-3}
 PDG_IO = dict(PDG, s23=0.539, dm32=-2.536e-3)
 
 
