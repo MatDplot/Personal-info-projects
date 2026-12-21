@@ -80,7 +80,7 @@ if __name__ == "__main__":
         x = load(d)
         n = len(x)
         s = psd(x)
-        det[d] = dict(x=x, s=s, xf=np.fft.rfft(x * tukey(n, 0.1)) / FS)
+        det[d] = {"x": x, "s": s, "xf": np.fft.rfft(x * tukey(n, 0.1)) / FS}
     n = len(det["H"]["x"])
     freqs = np.fft.rfftfreq(n, 1 / FS)
     t = np.arange(n) / FS
@@ -129,7 +129,7 @@ if __name__ == "__main__":
         return np.fft.irfft(w, n)
 
     wh, wl = whiten("H"), whiten("L")
-    shift = int(round((t_peak["L"] - t_peak["H"]) * FS))
+    shift = round((t_peak["L"] - t_peak["H"]) * FS)
     fig, axes = plt.subplots(2, 1, figsize=(7, 5.2), sharex=True)
     tt = t - (GPS_EVENT - T0)
     zoom = (tt > -0.35) & (tt < 0.08)
